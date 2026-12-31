@@ -46,7 +46,7 @@ def main() -> int:
             "cobra_no_caixa": rng.choice([True, False, "sim", None]),
             "data_emissao": rng.choice(valores),
             "valor_base": rng.choice(valores),
-                    }
+        }
         exercitar(corpo)
         exercitar(json.loads(json.dumps(corpo, default=str)))
     print("fuzz OK: 6000 entradas, nenhuma exceção fora do contrato")

@@ -50,7 +50,9 @@ def test_resolucao_de_host_publico_e_privado(monkeypatch: pytest.MonkeyPatch) ->
             raise OSError("sem resolucao")
         return [(2, 1, 6, "", (enderecos[host], porta))]
 
-    monkeypatch.setattr("destaque_sem_cobranca_api.core.webhook.socket.getaddrinfo", falso_getaddrinfo)
+    monkeypatch.setattr(
+        "destaque_sem_cobranca_api.core.webhook.socket.getaddrinfo", falso_getaddrinfo
+    )
     assert _host_resolve_para_publico("publico.exemplo") is True
     assert _host_resolve_para_publico("privado.exemplo") is False
     assert _host_resolve_para_publico("inexistente.exemplo") is False

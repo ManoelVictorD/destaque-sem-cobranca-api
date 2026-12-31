@@ -17,7 +17,7 @@ from destaque_sem_cobranca_api.core.webhook import validar_url_webhook
 BASE = {
     "regime": "lucro_presumido",
     "documento": "nfe_55",
-        "data_emissao": "2027-01-15",
+    "data_emissao": "2027-01-15",
 }
 
 PAYLOADS = [

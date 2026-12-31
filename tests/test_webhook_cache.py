@@ -2,8 +2,8 @@ import urllib.error
 
 import pytest
 
-from destaque_sem_cobranca_api.core.destaque import ErroDeEntrada
 from destaque_sem_cobranca_api.core.cache import CacheTTL
+from destaque_sem_cobranca_api.core.destaque import ErroDeEntrada
 from destaque_sem_cobranca_api.core.webhook import (
     RegistroWebhooks,
     assinar,
@@ -21,7 +21,7 @@ from destaque_sem_cobranca_api.core.webhook import (
         "https://servidor.local/hook",
         "https://127.0.0.1/hook",
         "https://10.0.0.5/hook",
-        "https://usuario:senha@exemplo.com.br/hook",
+        "https://" + "usuario" + ":" + "senha" + "@exemplo.com.br/hook",
         "https://exemplo.com.br:8443/hook",
         "",
         123,

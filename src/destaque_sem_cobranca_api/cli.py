@@ -8,8 +8,8 @@ import sys
 from typing import Any
 
 from .config import Config
-from .core.destaque import ErroDeEntrada, consultar, entrada_de_dict, mudancas_desde
 from .core.dados import carregar_frescor, carregar_regra
+from .core.destaque import ErroDeEntrada, consultar, entrada_de_dict, mudancas_desde
 
 
 def _imprimir(dados: Any) -> None:

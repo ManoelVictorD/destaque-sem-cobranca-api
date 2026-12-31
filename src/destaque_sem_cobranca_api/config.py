@@ -32,6 +32,8 @@ class Config:
             host=os.environ.get("DESTAQUE_SEM_COBRANCA_HOST", "127.0.0.1"),
             porta=inteiro("DESTAQUE_SEM_COBRANCA_PORTA", 8000, 1, 65535),
             limite_requisicoes_minuto=inteiro("DESTAQUE_SEM_COBRANCA_RATE_LIMIT", 120, 1, 100_000),
-            tamanho_maximo_corpo_bytes=inteiro("DESTAQUE_SEM_COBRANCA_MAX_CORPO", 262_144, 1024, 10_485_760),
+            tamanho_maximo_corpo_bytes=inteiro(
+                "DESTAQUE_SEM_COBRANCA_MAX_CORPO", 262_144, 1024, 10_485_760
+            ),
             ambiente=os.environ.get("DESTAQUE_SEM_COBRANCA_AMBIENTE", "local"),
         )

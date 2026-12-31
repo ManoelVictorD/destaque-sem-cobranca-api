@@ -10,8 +10,8 @@ import pytest
 from destaque_sem_cobranca_api.cli import main
 from destaque_sem_cobranca_api.config import Config
 from destaque_sem_cobranca_api.core import dados as modulo_dados
-from destaque_sem_cobranca_api.core.destaque import consultar, entrada_de_dict
 from destaque_sem_cobranca_api.core.dados import carregar_frescor, carregar_regra, frescor_vencido
+from destaque_sem_cobranca_api.core.destaque import consultar, entrada_de_dict
 
 RAIZ = Path(__file__).resolve().parents[1]
 CORPO = {

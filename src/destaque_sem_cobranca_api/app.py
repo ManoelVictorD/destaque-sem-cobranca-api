@@ -23,6 +23,8 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from .config import Config
+from .core.cache import CacheTTL
+from .core.dados import carregar_frescor, carregar_regra
 from .core.destaque import (
     DOCUMENTOS,
     REGIMES,
@@ -32,8 +34,6 @@ from .core.destaque import (
     entrada_de_dict,
     mudancas_desde,
 )
-from .core.cache import CacheTTL
-from .core.dados import carregar_frescor, carregar_regra
 from .core.webhook import EVENTOS, RegistroWebhooks, entregar, montar_evento
 
 logger = logging.getLogger("destaque_sem_cobranca_api.auditoria")
@@ -264,7 +264,9 @@ def criar_app(config: Config | None = None) -> FastAPI:
         assinatura = webhooks.registrar(entrada.url, entrada.eventos, entrada.segredo)
         return {
             "assinatura": assinatura.publica(),
-            "assinatura_cabecalho": "X-Destaque-Assinatura: sha256=<hmac do corpo com o seu segredo>",
+            "assinatura_cabecalho": (
+                "X-Destaque-Assinatura: sha256=<hmac do corpo com o seu segredo>"
+            ),
             "observacao": "Assinatura local em memória; o segredo não e devolvido.",
         }
 
