@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>destaque-sem-cobranca-api: destaque na nota, recolhimento zero</title>
+<meta name="description" content="Em janeiro e fevereiro de 2027 o documento fiscal destaca CBS de 10,4% e IBS de 0,1% como teste, sem recolhimento até 28/02, com redutores e exceção do Simples puro. Confira o destaque, o recolhimento devido e o erro de caixa se o sistema cobrar.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="destaque-sem-cobranca-api: destaque na nota, recolhimento zero">
+<meta property="og:description" content="Regime, documento, data, valor e redutor entram; destaque, recolhimento zero, erro de caixa e fonte saem. Sem inventar regra fora do período.">
+<meta property="og:url" content="https://manoelvictord.github.io/destaque-sem-cobranca-api/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"destaque-sem-cobranca-api","url":"https://manoelvictord.github.io/destaque-sem-cobranca-api/","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"pt-BR","description":"Consulta de destaque de CBS e IBS sem recolhimento em janeiro e fevereiro de 2027, com redutor, exceção do Simples puro e erro de caixa.","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}
+</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="pular" href="#consulta">Pular para a consulta</a>
+<header class="cabeçalho">
+  <p class="protocolo">Nota em teste · dados conferidos em 31/12/2026</p>
+  <h1>Destaca na nota.<br>Não cobra<br>no caixa.</h1>
+  <p class="lede">Em <strong>janeiro e fevereiro de 2027</strong> o documento fiscal destaca <strong>CBS de 10,4%</strong> e <strong>IBS de 0,1%</strong> como teste, <strong>sem recolhimento até 28/02</strong>, com redutores e exceção do <strong>Simples puro</strong>. Sistema que soma o destaque ao preço ou à guia erra o caixa. Esta ficha calcula o destaque, o recolhimento devido e o erro, com a fonte ao lado.</p>
+  <ol class="linha-tempo" aria-label="Linha do tempo do período de teste">
+    <li class="agora"><strong>01/01/2027</strong><span>começa o destaque de teste sem recolhimento</span></li>
+    <li><strong>jan e fev/2027</strong><span>CBS 10,4% e IBS 0,1% destacados, recolhimento zero</span></li>
+    <li><strong>28/02/2027</strong><span>fim do período declarado na fonte</span></li>
+    <li><strong>mar/2027 em diante</strong><span>fora do recorte: null com motivo, sem prorrogação inventada</span></li>
+  </ol>
+</header>
+
+<main id="consulta" class="mesa">
+  <section class="ficha" aria-labelledby="titulo-ficha">
+    <h2 id="titulo-ficha">Dados da emissão</h2>
+    <div class="atalhos" role="group" aria-label="Exemplos prontos">
+      <button type="button" data-exemplo="janeiro">Venda em janeiro, cobrando errado</button>
+      <button type="button" data-exemplo="fevereiro">Último dia do período</button>
+      <button type="button" data-exemplo="reduzida">Operação com redutor de 60%</button>
+      <button type="button" data-exemplo="simples">Simples puro</button>
+    </div>
+    <form id="formulario" novalidate>
+      <label for="regime">Regime de quem emite</label>
+      <select id="regime" name="regime">
+        <option value="lucro_real">Lucro Real (regime regular)</option>
+        <option value="lucro_presumido" selected>Lucro Presumido (regime regular)</option>
+        <option value="simples_puro">Simples puro, exceção do recorte</option>
+        <option value="simples_regime_regular">Simples com opção pelo regime regular de CBS e IBS</option>
+        <option value="mei">MEI</option>
+      </select>
+
+      <label for="documento">Documento fiscal</label>
+      <select id="documento" name="documento">
+        <option value="nfe_55" selected>NF-e, modelo 55</option>
+        <option value="nfce_65">NFC-e, modelo 65</option>
+        <option value="nfse">NFS-e</option>
+        <option value="cte_57">CT-e, modelo 57</option>
+        <option value="mdfe_58">MDF-e, modelo 58</option>
+        <option value="outro_dfe">Outro documento fiscal eletrônico</option>
+      </select>
+
+      <label for="data-emissao">Data de emissão</label>
+      <input id="data-emissao" name="data-emissao" type="date" value="2027-01-15" aria-describedby="erro">
+
+      <label for="valor-base">Valor base da operação (R$, opcional)</label>
+      <input id="valor-base" name="valor-base" inputmode="decimal" value="1000" autocomplete="off" aria-describedby="erro">
+
+      <label for="redutor">Redutor da operação (%, informado por você)</label>
+      <input id="redutor" name="redutor" inputmode="decimal" value="0" autocomplete="off" aria-describedby="erro">
+      <p class="ajuda">O redutor é informado por você: esta ficha não classifica operação, produto, serviço nem NCM.</p>
+
+      <label class="opcao-caixa" for="cobra-caixa">
+        <input id="cobra-caixa" name="cobra-caixa" type="checkbox" checked>
+        Meu sistema soma o destaque ao preço ou à guia
+      </label>
+
+      <p id="erro" class="erro" role="alert" hidden></p>
+    </form>
+  </section>
+
+  <section class="resultado" aria-labelledby="titulo-resultado" aria-busy="true">
+    <div class="resultado-topo">
+      <h2 id="titulo-resultado">Resposta da ficha</h2>
+      <p id="carimbo" class="carimbo">conferindo</p>
+    </div>
+    <p id="carregando" class="carregando" role="status">Carregando a ficha e conferindo a venda de janeiro de 2027.</p>
+    <p id="fase" class="fase"></p>
+    <dl class="linhas">
+      <div><dt>CBS destacada</dt><dd><strong id="cbs">-</strong><span id="valor-cbs"></span></dd></div>
+      <div><dt>IBS destacado</dt><dd><strong id="ibs">-</strong><span id="valor-ibs"></span></dd></div>
+      <div><dt>Destaque total no documento</dt><dd><strong id="destaque-total">-</strong></dd></div>
+      <div><dt>Recolhimento devido no período</dt><dd><strong id="recolhimento">-</strong></dd></div>
+      <div><dt>Erro de caixa se cobrar o destaque</dt><dd><strong id="erro-caixa">-</strong></dd></div>
+      <div><dt>Destacar na nota?</dt><dd><strong id="destaque">-</strong></dd></div>
+      <div><dt>Vigência do recorte</dt><dd><strong id="vigencia">-</strong></dd></div>
+    </dl>
+    <p id="destaque-obs" class="obs"></p>
+    <p id="fundamento" class="fundamento"></p>
+    <ul id="avisos" class="avisos"></ul>
+    <div class="json-caixa">
+      <h3>Mesma resposta na API</h3>
+      <pre id="json-resposta" tabindex="0"></pre>
+    </div>
+  </section>
+</main>
+
+<section class="explicacao" aria-labelledby="titulo-regra">
+  <h2 id="titulo-regra">O que vale, com data e fonte</h2>
+  <ol>
+    <li><strong>Destaque de teste:</strong> em janeiro e fevereiro de 2027, CBS de 10,4% e IBS de 0,1% aparecem destacados no documento fiscal como teste (RFB/CGIBS, 24 a 28/12/2026).</li>
+    <li><strong>Sem recolhimento:</strong> até 28/02/2027 o recolhimento do período é zero. Destaque informa, não cobra: somar ao preço ou à guia é o erro que esta API mede.</li>
+    <li><strong>Redutores:</strong> o redutor da operação reduz o destaque de forma proporcional. Quem informa o percentual é quem chama, porque classificar a operação é trabalho da contabilidade.</li>
+    <li><strong>Exceção do Simples puro:</strong> sem destaque no recorte. Simples com opção pelo regime regular destaca como os demais regimes regulares.</li>
+    <li><strong>Fora do período:</strong> março de 2027 em diante não está publicado neste recorte. A resposta é null com o motivo, nunca prorrogação inventada do teste.</li>
+  </ol>
+  <p class="fonte">Fonte conferida em 31/12/2026: RFB/CGIBS, 24 a 28/12/2026, conforme análise de mercado de 28/12/2026. Recorte declarado: janeiro e fevereiro de 2027, redutor informado por quem chama e exceção do Simples puro. Fora do recorte, a resposta é nula com o motivo. Não substitui orientação fiscal.</p>
+  <p class="fonte">Para integrar: <code>POST /v1/destaque</code>, <code>GET /v1/destaque</code>, <code>GET /v1/regra</code>, <code>GET /v1/fontes</code>, <code>GET /v1/metodologia</code>, <code>GET /v1/mudancas</code> e <code>POST /v1/webhooks</code>, com OpenAPI em <code>/docs</code> ao subir o serviço local.</p>
+</section>
+
+<footer>
+  <p>destaque-sem-cobranca-api, software livre MIT. Feito para ERP, e-commerce e emissor de nota não cobrarem no caixa o que só devia aparecer destacado.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

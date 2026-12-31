@@ -1,0 +1,23 @@
+{
+  "projeto": "destaque-sem-cobranca-api",
+  "tipo": "api com demo de consulta",
+  "arquetipo": "nota fiscal em teste sobre mesa verde acinzentada, carimbo vinho diagonal e linha do tempo do período",
+  "layout": "cabeçalho editorial com linha do tempo janeiro, fevereiro e março; ficha de emissão à esquerda e resposta com carimbo à direita; explicação da regra abaixo",
+  "paleta": [
+    "#eef0e9",
+    "#8c2f39",
+    "#14532d",
+    "#1f2a24"
+  ],
+  "tipografia": [
+    "fonte do sistema",
+    "mono do sistema"
+  ],
+  "movimento": "carimbo gira ao trocar de fase, resposta atualiza sem recarregar; movimento reduzido respeitado",
+  "objetoAssinatura": "nota com carimbo diagonal de teste sem recolhimento e caixa zerado",
+  "antiReferencias": [
+    "ficha fiscal pautada do modelo",
+    "dashboard de cards",
+    "paleta Armadaine"
+  ]
+}

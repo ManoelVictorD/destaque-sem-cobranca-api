@@ -1,0 +1,30 @@
+{
+  "atualizado_em": "2026-12-31",
+  "versao_dados": "2026.12.28",
+  "natureza": "destaque de teste sem recolhimento em janeiro e fevereiro de 2027, com redutores e exceção do Simples puro; fora do período, null com motivo",
+  "fonte_dor": "Em janeiro e fevereiro de 2027 o documento fiscal destaca CBS de 10,4% e IBS de 0,1% como teste sem recolhimento até 28/02, com redutores e exceção do Simples puro, e sistema que cobra o destaque erra o caixa (RFB/CGIBS, 24 a 28/12/2026).",
+  "metodologia_resumo": "Alíquotas de destaque, período, ausência de recolhimento, redutores e exceção do Simples puro vêm de RFB/CGIBS, 24 a 28/12/2026, conforme análise de mercado de 28/12/2026 e recorte registrado em 31/12/2026. O redutor percentual é informado por quem chama; a API não classifica operação. Fora do período, a resposta é null com motivo.",
+  "regra": {
+    "nome": "Destaque de CBS e IBS sem recolhimento em janeiro e fevereiro de 2027",
+    "cbs_destaque_percentual": 10.4,
+    "ibs_destaque_percentual": 0.1,
+    "periodo_inicio": "2027-01-01",
+    "periodo_fim": "2027-02-28",
+    "recolhimento_devido_centavos": 0,
+    "excecao": "simples_puro",
+    "data_fonte": "2026-12-28",
+    "data_conferencia": "2026-12-31",
+    "fonte": "RFB/CGIBS, 24 a 28/12/2026, conforme análise de mercado de 28/12/2026"
+  },
+  "fontes": [
+    {
+      "id": "rfb-cgibs-2026-12",
+      "nome": "RFB/CGIBS, orientações de 24 a 28/12/2026 sobre o destaque de CBS e IBS",
+      "assunto": "Janeiro e fevereiro de 2027 com destaque de CBS de 10,4% e IBS de 0,1% como teste, sem recolhimento até 28/02/2027, com redutores e exceção do Simples puro",
+      "fonte": "RFB/CGIBS, 24 a 28/12/2026, conforme análise de mercado de 28/12/2026; recorte registrado em 31/12/2026",
+      "data_fonte": "2026-12-28",
+      "data_conferencia": "2026-12-31",
+      "vigencia_desde": "2027-01-01"
+    }
+  ]
+}

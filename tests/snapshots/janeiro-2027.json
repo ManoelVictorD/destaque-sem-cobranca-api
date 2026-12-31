@@ -1,0 +1,10 @@
+{
+  "fase": "teste_sem_recolhimento",
+  "aliquota_cbs_destaque_percentual": 10.4,
+  "aliquota_ibs_destaque_percentual": 0.1,
+  "valor_cbs_destaque_centavos": 10400,
+  "valor_ibs_destaque_centavos": 100,
+  "recolhimento_devido_centavos": 0,
+  "erro_caixa_centavos": 10500,
+  "versao_dados": "2026.12.28"
+}

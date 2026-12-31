@@ -1,0 +1,35 @@
+{
+  "break": 100,
+  "mutantes": [
+    {
+      "nome": "cbs-destaque-menor",
+      "arquivo": "src/destaque_sem_cobranca_api/core/destaque.py",
+      "de": "CBS_DESTAQUE_PERCENTUAL = Decimal(\"10.4\")",
+      "para": "CBS_DESTAQUE_PERCENTUAL = Decimal(\"9.4\")"
+    },
+    {
+      "nome": "ibs-destaque-maior",
+      "arquivo": "src/destaque_sem_cobranca_api/core/destaque.py",
+      "de": "IBS_DESTAQUE_PERCENTUAL = Decimal(\"0.1\")",
+      "para": "IBS_DESTAQUE_PERCENTUAL = Decimal(\"0.5\")"
+    },
+    {
+      "nome": "periodo-estendido",
+      "arquivo": "src/destaque_sem_cobranca_api/core/destaque.py",
+      "de": "PERIODO_FIM = date(2027, 2, 28)",
+      "para": "PERIODO_FIM = date(2027, 3, 31)"
+    },
+    {
+      "nome": "recolhimento-cobrado",
+      "arquivo": "src/destaque_sem_cobranca_api/core/destaque.py",
+      "de": "recolhimento = 0",
+      "para": "recolhimento = 1"
+    },
+    {
+      "nome": "erro-caixa-zerado",
+      "arquivo": "src/destaque_sem_cobranca_api/core/destaque.py",
+      "de": "destaque_total if entrada.cobra_no_caixa else 0",
+      "para": "0 if entrada.cobra_no_caixa else destaque_total"
+    }
+  ]
+}
