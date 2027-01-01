@@ -1,20 +1,43 @@
 # Runbook de operação: Destaque sem Cobrança API
 
+Janela crítica declarada: janeiro e fevereiro de 2027, quando o
+documento destaca CBS de 10,4% e IBS de 0,1% como teste e o
+recolhimento devido é zero. Fora da janela, a resposta honesta é null
+com motivo.
 
-## Contexto
+## Subida
+`docker compose up` para a API local; demo pelo workflow de Pages a
+partir de `demo/`. Antes de subir rode `pytest` e confira um documento
+de cada regime: regular destaca, Simples puro é exceção, Simples com
+opção pelo regime regular destaca, MEI recebe null com motivo porque o
+recorte não publica regra para ele. Valores em centavos inteiros; se
+aparecer float na resposta, pare a subida.
 
-Em janeiro e fevereiro de 2027 o documento fiscal destaca CBS de 10,4% e IBS de 0,1% como teste, sem recolhimento até 28/02/2027, com redutores e exceção do Simples puro. ERP, e-commerce e emissor de nota que somam o destaque ao preço ou à guia cobram do cliente o que só devia aparecer destacado, e o erro de caixa se repete em cada documento do período.
+## Saúde e sinais
+Frescor do dado em `data/regra-destaque.json` com validade até o fim
+da janela; vencido, o CI reprova. Uptime horário na demo e no
+security.txt. Sinal perigoso número um: consumidor somando o destaque
+ao preço ou à guia. A resposta separa destaque de recolhimento para
+isso ser detectável; relato de cobrança indevida vira incidente de
+produto, com reprodução por regime e data.
 
-Fonte e data: RFB/CGIBS, 24 a 28/12/2026, conforme análise de mercado de 28/12/2026; recorte registrado em 31/12/2026, válido até 28/02/2027. Recorte declarado: o produto trabalha só com o que a fonte publica; o que a fonte não publica entra como não publicado, nunca como zero inventado. Frescor com validade declarada e gate que falha ao vencer, para ninguém usar regra vencida sem perceber.
+## Diagnóstico
+Destaque zerado em janeiro: confira regime e data da emissão antes de
+suspeitar do cálculo em `src/destaque_sem_cobranca_api/core/destaque.py`.
+Redutor informado reduz proporcionalmente; a API não classifica
+operação nem NCM, então divergência de classificação é do emissor.
+Demo divergente da API reprova no contrato testado; corrija a fonte,
+não a página.
 
-## Regras do produto
+## Rollback
+Regra publicada errada dentro da janela: reverta o commit na main,
+republique a demo e dispare o webhook de mudança assinado. Documento
+já emitido com destaque cobrado não se corrige por rollback de código:
+registre o período afetado na issue para o consumidor tratar no
+fiscal. O drill de rollback do CI prova a reversão técnica.
 
-Regime regular destaca CBS de 10,4% e IBS de 0,1% de 01/01/2027 a 28/02/2027, com recolhimento devido zero. Redutor percentual informado por quem chama reduz o destaque de forma proporcional; a API não classifica operação, produto, serviço nem NCM. Simples puro é exceção sem destaque; Simples com opção pelo regime regular destaca como os demais. MEI não tem regra publicada no recorte e recebe null com motivo. Fora do período, destaque e recolhimento são null com motivo, nunca prorrogação inventada. Se o sistema cobra o destaque no caixa, o erro por documento é o destaque total. Valores em centavos inteiros, sem float binário no cálculo.
-
-## Stack e operação
-
-Python 3.12 com FastAPI, núcleo puro em src/destaque_sem_cobranca_api/core/destaque.py, CLI, demo estática com o mesmo núcleo espelhado e contrato testado, webhook assinado de mudança, polling de mudanças, cache com ETag, limite de requisições e de corpo, auditoria só com contagens e Docker para subir local. Custo zero, código aberto MIT, português do Brasil, sem coleta de dado pessoal, sem segredo em código e sem rede desnecessária. Estados de carregamento, vazio e erro são tratados na interface; entrada extrema não quebra o fluxo e erro aparece em linguagem comum.
-
-## Verificação
-
-Testes automatizados, cobertura com piso medido, mutação dirigida quando o modelo a traz, fuzz de entradas, lint, typecheck, gate visual com console silencioso e acessibilidade, orçamento de performance e CI completo no GitHub. Detalhe executável em docs/MATRIZ-TESTES.md e vereditos em docs/ESPECIALISTAS.md.
+## Escalação
+Canal privado para segurança; norma nova da RFB ou do CGIBS escala
+para atualização de dado com fonte e data, nunca prorrogação inventada
+da janela. Mantenedor fecha o incidente só com API, demo e contrato
+concordando e o período afetado nomeado.
